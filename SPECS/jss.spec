@@ -1,6 +1,6 @@
 Name:           jss
 Version:        4.2.6
-Release:        30%{?dist}
+Release:        33%{?dist}
 Summary:        Java Security Services (JSS)
 
 Group:          System Environment/Libraries
@@ -114,7 +114,7 @@ export NSPR_LIB_DIR
 export NSS_INCLUDE_DIR
 export NSS_LIB_DIR
 
-%ifarch x86_64 ppc64 ia64 s390x sparc64
+%ifarch x86_64 ppc64 ia64 s390x sparc64 aarch64
 USE_64=1
 export USE_64
 %endif
@@ -189,6 +189,15 @@ rm -rf $RPM_BUILD_ROOT
 
 
 %changelog
+* Fri Jan 24 2014 Daniel Mach <dmach@redhat.com> - 4.2.6-33
+- Mass rebuild 2014-01-24
+
+* Fri Dec 27 2013 Daniel Mach <dmach@redhat.com> - 4.2.6-32
+- Mass rebuild 2013-12-27
+
+* Wed Nov 13 2013 Christina Fu <cfu@redhat.com> - 4.2.6-31
+- Bugzilla Bug #1028581 - jss fails to build on RHEL7 for non-x86 arch
+
 * Wed Jul 17 2013 Nathan Kinder <nkinder@redhat.com> - 4.2.6-30
 - Bugzilla Bug #847120 - Unable to build JSS on F17 or newer
 
