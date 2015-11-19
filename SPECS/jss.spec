@@ -1,6 +1,6 @@
 Name:           jss
 Version:        4.2.6
-Release:        35%{?dist}
+Release:        37%{?dist}
 Summary:        Java Security Services (JSS)
 
 Group:          System Environment/Libraries
@@ -48,6 +48,8 @@ Patch23:        jss-fixed-build-issue-on-F17-or-newer.patch
 Patch24:        jss-SHA-OID-fix.patch
 Patch25:        jss-RC4-strengh-verify.patch
 Patch26:        jss-support-TLS1_1-TLS1_2.patch
+Patch27:        jss-WindowsCompileFix.patch
+Patch28:        jss-WindowsLoadLibrary.patch
 
 %description
 Java Security Services (JSS) is a java native interface which provides a bridge
@@ -90,6 +92,8 @@ This package contains the API documentation for JSS.
 %patch24 -p1
 %patch25 -p1
 %patch26 -p1
+%patch27 -p1
+%patch28 -p1
 
 %build
 [ -z "$JAVA_HOME" ] && export JAVA_HOME=%{_jvmdir}/java
@@ -194,6 +198,12 @@ rm -rf $RPM_BUILD_ROOT
 
 
 %changelog
+* Wed Jul 8 2015 Christina Fu <cfu@redhat.com> - 4.2.6-37
+- Bugzilla Bug #1238450 - UnsatisfiedLinkError on Windows
+
+* Fri Apr 24 2015 Christina Fu <cfu@redhat.com> - 4.2.6-36
+- make it compile on Windows platforms (cfu for nhosoi)
+
 * Mon Sep 29 2014 Christina Fu <cfu@redhat.com> - 4.2.6-35
 - Bugzilla Bug #1040640 - Incorrect OIDs for SHA2 algorithms
   (cfu for jnimeh@gmail.com)
