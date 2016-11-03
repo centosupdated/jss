@@ -1,6 +1,6 @@
 Name:           jss
 Version:        4.2.6
-Release:        37%{?dist}
+Release:        42%{?dist}
 Summary:        Java Security Services (JSS)
 
 Group:          System Environment/Libraries
@@ -16,11 +16,11 @@ Source2:        http://pki.fedoraproject.org/pki/sources/%{name}/%{name}-%{versi
 Source3:        http://pki.fedoraproject.org/pki/sources/%{name}/%{name}-%{version}-%{release}/lgpl.txt
 BuildRoot:      %{_tmppath}/%{name}-%{version}-%{release}-root-%(%{__id_u} -n)
 
-BuildRequires:  nss-devel >= 3.12.3.99
-BuildRequires:  nspr-devel >= 4.6.99
+BuildRequires:  nss-devel >= 3.21.0
+BuildRequires:  nspr-devel >= 4.11.0
 BuildRequires:  java-devel
 Requires:       java
-Requires:       nss >= 3.12.3.99
+Requires:       nss >= 3.21.0
 
 Patch1:         jss-key_pair_usage_with_op_flags.patch
 Patch2:         jss-javadocs-param.patch
@@ -50,6 +50,11 @@ Patch25:        jss-RC4-strengh-verify.patch
 Patch26:        jss-support-TLS1_1-TLS1_2.patch
 Patch27:        jss-WindowsCompileFix.patch
 Patch28:        jss-WindowsLoadLibrary.patch
+Patch29:        jss-Fixed-build-failures.patch
+Patch30:        jss-VerifyCertificate-enhancement.patch
+Patch31:        jss-lunasaUnwrap.patch
+Patch32:        jss-symkey-enhancements.patch
+Patch33:        jss-crmf-envelopedData.patch
 
 %description
 Java Security Services (JSS) is a java native interface which provides a bridge
@@ -94,6 +99,11 @@ This package contains the API documentation for JSS.
 %patch26 -p1
 %patch27 -p1
 %patch28 -p1
+%patch29 -p1
+%patch30 -p1
+%patch31 -p1
+%patch32 -p1
+%patch33 -p1
 
 %build
 [ -z "$JAVA_HOME" ] && export JAVA_HOME=%{_jvmdir}/java
@@ -198,6 +208,23 @@ rm -rf $RPM_BUILD_ROOT
 
 
 %changelog
+* Tue Aug 9 2016 Christina Fu <cfu@redhat.com> - 4.2.6-42
+- Sync up patches from both Fedora and RHEL; adding one patch
+  (cfu, edewata, mharmsen) from RHEL:
+- Bugzilla Bug #1289799 - JSS build failure on F23 and Rawhide (edewata)
+
+* Fri Jun 24 2016 Christina Fu <cfu@redhat.com> - 4.2.6-41
+- Bugzilla 1221295 jss fails to decode EncryptedKey >> EnvelopedData
+  (cfu for roysjosh@gmail.com)
+
+* Thu May 19 2016 Christina Fu <cfu@redhat.com> - 4.2.6-40
+- Bugzilla 1074208 - pass up exact JSS certificate validation errors from NSS
+  (edewata)
+- Bugzilla 1331596 - Key archival fails when KRA is configured with lunasa.
+  (cfu)
+- PKI ticket 801 - Merge pki-symkey into jss (phase 1)
+  (jmagne)
+
 * Wed Jul 8 2015 Christina Fu <cfu@redhat.com> - 4.2.6-37
 - Bugzilla Bug #1238450 - UnsatisfiedLinkError on Windows
 
