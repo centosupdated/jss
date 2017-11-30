@@ -1,6 +1,7 @@
 Name:           jss
 Version:        4.4.0
-Release:        7%{?dist}
+#Release:        8%{?dist}
+Release:        9.el7_4
 Summary:        Java Security Services (JSS)
 
 Group:          System Environment/Libraries
@@ -34,6 +35,10 @@ Requires:       nss >= 3.28.4-6
 
 Patch1:         jss-post-rebase.patch
 Patch2:         jss-rhel-7-4-beta.patch
+Patch3:         jss-HMAC-test-for-AES-encrypt-unwrap.patch
+Patch4:         jss-PBE-padded-block-cipher-enhancements.patch
+Patch5:         jss-fix-PK11Store-getEncryptedPrivateKeyInfo-segfault.patch
+Patch6:         jss-HMAC-unwrap-keywrap-FIPSMODE.patch
 
 %description
 Java Security Services (JSS) is a java native interface which provides a bridge
@@ -53,6 +58,10 @@ This package contains the API documentation for JSS.
 pushd jss
 %patch1 -p1
 %patch2 -p1
+%patch3 -p1
+%patch4 -p1
+%patch5 -p1
+%patch6 -p1
 popd
 
 %build
@@ -145,6 +154,18 @@ rm -rf $RPM_BUILD_ROOT
 %{_javadocdir}/%{name}-%{version}/*
 
 %changelog
+* Fri Oct 27 2017 Dogtag Team <pki-devel@redhat.com> 4.4.0-9
+- Bugzilla #1505690 - new JSS failures: HMAC Unwrap and KeyWrapping
+  FIPSMODE [rhel-7.4.z] (jmagne)
+
+* Mon Sep 11 2017 Dogtag Team <pki-devel@redhat.com> 4.4.0-8
+- Bugzilla #1488846 - Fix HmacTest code for AES encrypt/unwrap [rhel-7.4.z]
+  (jmagne)
+- Bugzilla #1490494 - PKCS12: (JSS) upgrade to at least AES and SHA2 (FIPS)
+  [RHEL-7.4.z] (ftweedal)
+- Bugzilla #1490740 - PK11Store.getEncryptedPrivateKeyInfo() segfault if
+  export fails [rhel-7.4.z] (ftweedal)
+
 * Tue May  9 2017 Matthew Harmsen <mharmsen@redhat.com> - 4.4.0-7
 - Bump NSS dependencies from 4.28.3 to 4.28.4-6 to pick-up fix in
   Mozilla Bugzilla #1360207 - Fix incorrect if (ss->...) in SSL_ReconfigFD
