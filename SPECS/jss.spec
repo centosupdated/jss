@@ -1,7 +1,6 @@
 Name:           jss
 Version:        4.4.0
-#Release:        8%{?dist}
-Release:        9.el7_4
+Release:        11%{?dist}
 Summary:        Java Security Services (JSS)
 
 Group:          System Environment/Libraries
@@ -27,8 +26,8 @@ Conflicts:      tomcatjss < 7.2.1
 BuildRequires:  nss-devel >= 3.28.4-6
 BuildRequires:  nspr-devel >= 4.13.1
 BuildRequires:  java-devel
-%if 0%{?fedora} >= 25
-BuildRequires:  perl
+%if 0%{?fedora} >= 25 || 0%{?rhel} > 7
+BuildRequires:  perl-interpreter
 %endif
 Requires:       java-headless
 Requires:       nss >= 3.28.4-6
@@ -39,6 +38,11 @@ Patch3:         jss-HMAC-test-for-AES-encrypt-unwrap.patch
 Patch4:         jss-PBE-padded-block-cipher-enhancements.patch
 Patch5:         jss-fix-PK11Store-getEncryptedPrivateKeyInfo-segfault.patch
 Patch6:         jss-HMAC-unwrap-keywrap-FIPSMODE.patch
+Patch7:         jss-SignatureAlgorithm.patch
+Patch8:         jss-ObjectNotFoundException-message.patch
+Patch9:         jss-signature-correction.patch
+Patch10:        jss-standardize-ECC-algorithm-names.patch
+Patch11:        jss-fix-SignerInfo-version.patch
 
 %description
 Java Security Services (JSS) is a java native interface which provides a bridge
@@ -62,6 +66,11 @@ pushd jss
 %patch4 -p1
 %patch5 -p1
 %patch6 -p1
+%patch7 -p1
+%patch8 -p1
+%patch9 -p1
+%patch10 -p1
+%patch11 -p1
 popd
 
 %build
@@ -154,6 +163,20 @@ rm -rf $RPM_BUILD_ROOT
 %{_javadocdir}/%{name}-%{version}/*
 
 %changelog
+* Mon Jan 22 2018 Dogtag Team <pki-devel@redhat.com> 4.4.0-11
+- Bugzilla #1506826 - org.mozilla.jss.pkix.cms.SignerInfo incorrectly
+  producing signatures (especially for EC) (cfu,dstutzman)
+- Bugzilla #1533667 - Add: standard algorithm names for all ECC signature
+  types (cfu,dstutzman)
+- Bugzilla #1534761 - SignerInfo class inserts wrong version # into the
+  resulting structure (cfu,dstutzman)
+
+* Wed Nov  1 2017 Dogtag Team <pki-devel@redhat.com> 4.4.0-10
+- Bugzilla #1506710 - JSS throws ObjectNotFoundException without message
+  (edewata)
+- Bugzilla #1506826 - org.mozilla.jss.pkix.cms.SignerInfo incorrectly
+  producing signatures (especially for EC) (cfu,dstutzman)
+
 * Fri Oct 27 2017 Dogtag Team <pki-devel@redhat.com> 4.4.0-9
 - Bugzilla #1505690 - new JSS failures: HMAC Unwrap and KeyWrapping
   FIPSMODE [rhel-7.4.z] (jmagne)
