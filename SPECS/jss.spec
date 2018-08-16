@@ -1,6 +1,6 @@
 Name:           jss
 Version:        4.4.0
-Release:        12%{?dist}
+Release:        13%{?dist}
 Summary:        Java Security Services (JSS)
 
 Group:          System Environment/Libraries
@@ -44,6 +44,8 @@ Patch9:         jss-signature-correction.patch
 Patch10:        jss-standardize-ECC-algorithm-names.patch
 Patch11:        jss-fix-SignerInfo-version.patch
 Patch12:        jss-fix-ECDSA-SHA-AlgorithmIdentifier-encoding.patch
+Patch13:        jss-fix-algorithm-identifier-encode-decode.patch
+Patch14:        jss-add-TLS-SHA384-ciphers.patch
 
 %description
 Java Security Services (JSS) is a java native interface which provides a bridge
@@ -73,6 +75,8 @@ pushd jss
 %patch10 -p1
 %patch11 -p1
 %patch12 -p1
+%patch13 -p1
+%patch14 -p1
 popd
 
 %build
@@ -165,6 +169,12 @@ rm -rf $RPM_BUILD_ROOT
 %{_javadocdir}/%{name}-%{version}/*
 
 %changelog
+* Mon Jul  2 2018 Dogtag Team <pki-devel@redhat.com> 4.4.2-13
+- Bugzilla #1595759 - org.mozilla.jss.pkix.primitive.AlgorithmIdentifier
+  decode/encode process alters original data [rhel-7.5.z] (cfu)
+- Bugzilla #1596552 - JSS: Add support for TLS_*_SHA384 ciphers
+  [rhel-7.5.z] (cfu)
+
 * Tue May 22 2018 Dogtag Team <pki-devel@redhat.com> 4.4.2-12
 - Bugzilla #1579202 - JSS has wrong encoding for ecdsa with sha*
   AlgorithmIdentifier [rhel-7.5.z] (cfu)
