@@ -6,29 +6,24 @@ Summary:        Java Security Services (JSS)
 URL:            http://www.dogtagpki.org/wiki/JSS
 License:        MPLv1.1 or GPLv2+ or LGPLv2+
 
-Version:        4.4.4
-Release:        5%{?_timestamp}%{?_commit_id}%{?dist}
+Version:        4.4.6
+Release:        1%{?_timestamp}%{?_commit_id}%{?dist}
 
 # To generate the source tarball:
-#
-# git clone https://github.com/dogtagpki/jss.git
-# cd jss
-# git archive --format=tar.gz --prefix jss-VERSION/jss/ -o jss-VERSION.tar.gz -v HEAD
-#
+# $ git clone https://github.com/dogtagpki/jss.git
+# $ cd jss
+# $ git tag v4.4.<z>
+# $ git push origin v4.4.<z>
+# Then go to https://github.com/dogtagpki/jss/releases and download the source
+# tarball.
 Source:         https://github.com/dogtagpki/%{name}/archive/v%{version}/%{name}-%{version}.tar.gz
 
-Patch0:         jss-fix-classpath.patch
-Patch1:         jss-fix-README.patch
-Patch2:         jss-update-jss-spec-in-template.patch
-Patch3:         jss-add-build-sh.patch
-Patch4:         jss-add-travis-yml.patch
-Patch5:         jss-add-x509-cert-and-crl-migration.patch
-Patch6:         jss-fix-algorithm-identifier-encode-decode.patch
-Patch7:         jss-add-TLS-SHA384-ciphers.patch
-Patch8:         jss-disallow-curve-x25519-in-FIPS-mode.patch
-Patch9:         jss-enable-AIA-OCSP-cert-checking-for-entire-cert-chain.patch
-Patch10:        jss-enable-AIA-OCSP-cert-checking-for-entire-cert-chain-2.patch
-
+# To create a patch for all changes since a version tag:
+# $ git format-patch \
+#     --stdout \
+#     <version tag> \
+#     > jss-VERSION-RELEASE.patch
+# Patch: jss-VERSION-RELEASE.patch
 
 Conflicts:      idm-console-framework < 1.1.17-4
 Conflicts:      pki-base < 10.4.0
@@ -39,21 +34,19 @@ BuildRequires:  git
 
 BuildRequires:  nss-devel >= 3.28.4-6
 BuildRequires:  nspr-devel >= 4.13.1
-BuildRequires:  java-devel
+BuildRequires:  java-1.8.0-openjdk-devel
 BuildRequires:  jpackage-utils
 %if 0%{?fedora} >= 25 || 0%{?rhel} > 7
 BuildRequires:  perl-interpreter
 %endif
 BuildRequires:  apache-commons-lang
 BuildRequires:  apache-commons-codec
-BuildRequires:  ldapjdk
 
 Requires:       nss >= 3.28.4-6
-Requires:       java-headless
+Requires:       java-1.8.0-openjdk-headless
 Requires:       jpackage-utils
 Requires:       apache-commons-lang
 Requires:       apache-commons-codec
-Requires:       ldapjdk
 
 %description
 Java Security Services (JSS) is a java native interface which provides a bridge
@@ -74,28 +67,27 @@ This package contains the API documentation for JSS.
 ################################################################################
 %prep
 
-#%autosetup -n %{name}-%{version} -p 1 -S git
-%setup -q -n %{name}-%{version}
-pushd jss
-# Force use of 'patch' rather than 'git apply' by injecting "/jss/" prefix
-# on patches of existing files located in top-level directory . . .
-%patch0 -p2
-%patch1 -p2
-%patch2 -p2
-%patch3 -p1
-%patch4 -p1
-%patch5 -p1
-%patch6 -p2
-%patch7 -p2
-%patch8 -p2
-%patch9 -p2
-%patch10 -p2
-popd
+%autosetup -n %{name}-%{version} -p 1 -S git
+
+# Prior to version 4.4.5, the source code were stored under "jss-<version>/jss"
+# path in the source tarball. Starting from version 4.4.5, the files will be
+# stored under "jss-<version>" path. However, since the build system is still
+# using the old path (introduced via sandboxing), the unpacked source code has
+# to be moved to the old path with the following commands. Otherwise, even
+# though we're linking against system libraries, the build will complain about
+# a missing sandbox.
+
+cd ..
+mv %{name}-%{version} jss
+mkdir %{name}-%{version}
+mv jss %{name}-%{version}
 
 ################################################################################
 %build
 
-#%set_build_flags
+%if 0%{?fedora} >= 27
+%set_build_flags
+%endif
 
 [ -z "$JAVA_HOME" ] && export JAVA_HOME=%{_jvmdir}/java
 [ -z "$USE_INSTALLED_NSPR" ] && export USE_INSTALLED_NSPR=1
@@ -186,14 +178,8 @@ cp -p jss/*.txt $RPM_BUILD_ROOT%{_javadocdir}/%{name}-%{version}
 
 ################################################################################
 %changelog
-* Fri Feb 15 2019 Dogtag PKI Team <pki-devel@redhat.com> 4.4.4-5
-- Bugzilla #1671247 - CC: Enable AIA OCSP cert checking for entire cert
-  chain [rhel-7.6.z] (jmagne)
-
-* Thu Jan 31 2019 Dogtag PKI Team <pki-devel@redhat.com> 4.4.4-4
-- Bugzilla #1671244 - x25519 allowed in FIPS mode [rhel-7.6.z] (ascheel)
-- Bugzilla #1671247 - CC: Enable AIA OCSP cert checking for entire cert
-  chain [rhel-7.6.z] (jmagne)
+* Fri Mar 15 2019 Dogtag PKI Team <pki-devel@redhat.com> 4.4.6-1
+- Bugzilla #1659527 - Rebase JSS in RHEL 7.7 (ascheel)
 
 * Thu Jul  5 2018 Dogtag PKI Team <pki-devel@redhat.com> 4.4.4-3
 - Bugzilla #1534772 - org.mozilla.jss.pkix.primitive.AlgorithmIdentifier
