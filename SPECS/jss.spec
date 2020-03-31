@@ -6,8 +6,8 @@ Summary:        Java Security Services (JSS)
 URL:            http://www.dogtagpki.org/wiki/JSS
 License:        MPLv1.1 or GPLv2+ or LGPLv2+
 
-Version:        4.4.6
-Release:        3%{?_timestamp}%{?_commit_id}.el7_7
+Version:        4.4.7
+Release:        2%{?dist}
 
 # To generate the source tarball:
 # $ git clone https://github.com/dogtagpki/jss.git
@@ -180,11 +180,11 @@ cp -p jss/*.txt $RPM_BUILD_ROOT%{_javadocdir}/%{name}-%{version}
 
 ################################################################################
 %changelog
-* Thu Sep 12 2019 Dogtag PKI Team <pki-devel@redhat.com 4.4.6-3
-- NVR bump
+* Wed Sep 11 2019 Dogtag PKI Team <pki-devel@redhat.com> 4.4.7-2
+- Bugzilla #1747967 - CVE 2019-14823 jss: OCSP policy "Leaf and Chain" implicitly trusts the root certificate
 
-* Wed Sep 11 2019 Dogtag PKI Team <pki-devel@redhat.com> 4.4.6-2
-- Bugzilla #1747966 - CVE 2019-14823 jss: OCSP policy "Leaf and Chain" implicitly trusts the root certificate
+* Mon Aug  5 2019 Dogtag PKI Team <pki-devel@redhat.com> 4.4.7-1
+- Bugzilla #1733590 - Rebase JSS in RHEL 7.8 (ascheel)
 
 * Fri Mar 15 2019 Dogtag PKI Team <pki-devel@redhat.com> 4.4.6-1
 - Bugzilla #1659527 - Rebase JSS in RHEL 7.7 (ascheel)
