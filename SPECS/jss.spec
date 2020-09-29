@@ -6,8 +6,8 @@ Summary:        Java Security Services (JSS)
 URL:            http://www.dogtagpki.org/wiki/JSS
 License:        MPLv1.1 or GPLv2+ or LGPLv2+
 
-Version:        4.4.7
-Release:        2%{?dist}
+Version:        4.4.9
+Release:        3%{?dist}
 
 # To generate the source tarball:
 # $ git clone https://github.com/dogtagpki/jss.git
@@ -23,9 +23,10 @@ Source:         https://github.com/dogtagpki/%{name}/archive/v%{version}/%{name}
 #     --stdout \
 #     <version tag> \
 #     > jss-VERSION-RELEASE.patch
-Patch1: 0001-JSS-CVE-2019-14823-fix.patch
-Patch2: 0002-Add-script-to-add-common-root-CAs.patch
-Patch3: 0003-Add-optional-test-case-against-badssl.com.patch
+Patch0: 0001-Remove-space-from-AlgorithmId.toString.patch
+Patch1: 0002-Fix-SHA512withRSA-PSS-identifier.patch
+Patch2: 0003-Add-AlgorithmId.toStringWithParams-fix-toString.patch
+Patch3: 0004-More-SHA256withRSA-PSS-algorithm-fixes.-Various-typo.patch
 
 Conflicts:      idm-console-framework < 1.1.17-4
 Conflicts:      pki-base < 10.4.0
@@ -180,6 +181,22 @@ cp -p jss/*.txt $RPM_BUILD_ROOT%{_javadocdir}/%{name}-%{version}
 
 ################################################################################
 %changelog
+* Thu May 7 2020 Dogtag PKI Team <pki-devel@redhat.com> 4.4.9-3
+- Fix issue with RSA/PSS and SHA-512
+  Bugzilla #1710105
+
+* Fri Apr 3 2020 Dogtag PKI Team <pki-devel@redhat.com> 4.4.9-2
+- Update v4.4.9 to match upstream
+
+* Fri Apr 3 2020 Dogtag PKI Team <pki-devel@redhat.com> 4.4.9-1
+- Rebase to JSS v4.4.9
+  Bugzilla #1818631 - Rebase JSS to v4.4.9 in RHEL 7.9
+
+* Sun Mar 29 2020 Dogtag PKI Team <pki-devel@redhat.com> 4.4.7-3
+- Bugzilla #1710105 - JSS: add RSA PSS support (jmagne)
+- Bugzilla #1796642 - JSS -- remove hardcoded native library
+  /usr/lib{64}/jss/libjss4.so (ascheel)
+
 * Wed Sep 11 2019 Dogtag PKI Team <pki-devel@redhat.com> 4.4.7-2
 - Bugzilla #1747967 - CVE 2019-14823 jss: OCSP policy "Leaf and Chain" implicitly trusts the root certificate
 
