@@ -7,7 +7,7 @@ URL:            http://www.dogtagpki.org/wiki/JSS
 License:        MPLv1.1 or GPLv2+ or LGPLv2+
 
 Version:        4.4.9
-Release:        3%{?dist}
+Release:        4%{?dist}
 
 # To generate the source tarball:
 # $ git clone https://github.com/dogtagpki/jss.git
@@ -27,6 +27,15 @@ Patch0: 0001-Remove-space-from-AlgorithmId.toString.patch
 Patch1: 0002-Fix-SHA512withRSA-PSS-identifier.patch
 Patch2: 0003-Add-AlgorithmId.toStringWithParams-fix-toString.patch
 Patch3: 0004-More-SHA256withRSA-PSS-algorithm-fixes.-Various-typo.patch
+Patch4: 0005-Related-Bug-1710105-JSS-add-RSA-PSS-support.patch
+Patch5: 0006-Update-.gitignore.patch
+Patch6: 0007-Update-CI-tests.patch
+Patch7: 0008-Add-GitLab-synchronization-job.patch
+Patch8: 0009-Fix-Bug-2180920-add-AES-support-for-TMS-server-side-.patch
+#Patch9: 0010-Fix-Issue-RHCS-4675.patch
+Patch10: 0011-Bug2184930_Fix-AIA-externsion-print.patch
+Patch11: 0012-Bug2209624_Fix-SIA-extension.patch
+
 
 Conflicts:      idm-console-framework < 1.1.17-4
 Conflicts:      pki-base < 10.4.0
@@ -35,8 +44,8 @@ Conflicts:      tomcatjss < 7.2.1
 # autosetup
 BuildRequires:  git
 
-BuildRequires:  nss-devel >= 3.28.4-6
-BuildRequires:  nspr-devel >= 4.13.1
+BuildRequires:  nss-devel >= 3.90.0-2
+BuildRequires:  nspr-devel >= 4.35.0-1
 BuildRequires:  java-1.8.0-openjdk-devel
 BuildRequires:  jpackage-utils
 %if 0%{?fedora} >= 25 || 0%{?rhel} > 7
@@ -45,7 +54,7 @@ BuildRequires:  perl-interpreter
 BuildRequires:  apache-commons-lang
 BuildRequires:  apache-commons-codec
 
-Requires:       nss >= 3.28.4-6
+Requires:       nss >= 3.90.0-2
 Requires:       java-1.8.0-openjdk-headless
 Requires:       jpackage-utils
 Requires:       apache-commons-lang
@@ -181,6 +190,34 @@ cp -p jss/*.txt $RPM_BUILD_ROOT%{_javadocdir}/%{name}-%{version}
 
 ################################################################################
 %changelog
+* Tue Mar 5 2024 Dogtag PKI Team <pki-devel@redhat.com> 4.4.9-4
+- Updated nspr-devel and nss-devel build requirements as well as nss runtime
+  requirements [mharmsen]
+- RHEL-18401 - JSS - add AES support for TMS server-side keygen on latest
+  HSM / FIPS environment [RHEL 7.9.z] [jmagne]
+- JSS: add RSA PSS support
+  Add PSS cases to algorithm name translating method [jmagne]
+- Add GitLab synchronization job [edewata]
+- Add AES support for TMS server-side keygen on latest
+  HSM / FIPS environment [RHCS 9.7.z]
+  Back port AES KWP wrap alg support only for JSS in this branch to allow for
+  the TMS bug referenced above to work. [jmagne]
+- Empty commit to fix commit msg from previous commit
+  JSS- add AES support for TMS server-side keygen on latest HSM / FIPS
+  environment [RHCS 9.7.z]
+  Back port AES KWP wrap alg support only for JSS in this branch to allow for
+  the TMS bug referenced above to work. [jmagne]
+- RHEL-23935 - JSS - PrettyPrintCert does not properly translate AIA
+  information into a readable format [RHEL 7.9.z] [mfargett]
+- Fix AIA extension print
+  The "Authority Info Access" extension was not included in the oid
+  extension  map so it was not correctly printed.
+  This add AIA extension to the oid map. [mfargett]
+- Fix SIA extension
+  The "Subject Info Access" extension was not included in the oid
+  extension  map so it was not correctly printed.
+  This add SIA extension to the oid map. [mfargett]
+
 * Thu May 7 2020 Dogtag PKI Team <pki-devel@redhat.com> 4.4.9-3
 - Fix issue with RSA/PSS and SHA-512
   Bugzilla #1710105
